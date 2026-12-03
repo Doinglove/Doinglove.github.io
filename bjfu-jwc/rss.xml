@@ -5,8 +5,16 @@
     <link>https://jwc.bjfu.edu.cn/</link>
     <description>北京林业大学教务处五个公开栏目的合并订阅源</description>
     <language>zh-cn</language>
-    <lastBuildDate>Tue, 01 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 16:00:00 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[课程信息] 2026-2027-1 显微技术课程安排说明</title>
+      <link>https://jwc.bjfu.edu.cn/tkxx/5562deff9d3349bfb4df14523c5c0244.html</link>
+      <guid isPermaLink="true">https://jwc.bjfu.edu.cn/tkxx/5562deff9d3349bfb4df14523c5c0244.html</guid>
+      <category>课程信息</category>
+      <pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate>
+      <description>栏目：课程信息；发布日期：2026-12-03。点击查看教务处原文。</description>
+    </item>
     <item>
       <title>[考试信息] 关于《第二外语（法语）》课程期末考试的通知</title>
       <link>https://jwc.bjfu.edu.cn/ksxx/d95755c4aaf34927badef32051358500.html</link>
@@ -478,14 +486,6 @@
       <category>图片新闻</category>
       <pubDate>Thu, 19 Mar 2026 16:00:00 GMT</pubDate>
       <description>栏目：图片新闻；发布日期：2026-03-20。点击查看教务处原文。</description>
-    </item>
-    <item>
-      <title>[图片新闻] 学校召开2026年春季学期教学督导工作会</title>
-      <link>https://jwc.bjfu.edu.cn/tpxw/ae50deaaf69e49eeb9fc30d74ad8a1fa.html</link>
-      <guid isPermaLink="true">https://jwc.bjfu.edu.cn/tpxw/ae50deaaf69e49eeb9fc30d74ad8a1fa.html</guid>
-      <category>图片新闻</category>
-      <pubDate>Tue, 17 Mar 2026 16:00:00 GMT</pubDate>
-      <description>栏目：图片新闻；发布日期：2026-03-18。点击查看教务处原文。</description>
     </item>
   </channel>
 </rss>
