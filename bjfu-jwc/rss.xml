@@ -5,8 +5,16 @@
     <link>https://jwc.bjfu.edu.cn/</link>
     <description>北京林业大学教务处五个公开栏目的合并订阅源</description>
     <language>zh-cn</language>
-    <lastBuildDate>Thu, 17 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 16:00:00 GMT</lastBuildDate>
     <ttl>30</ttl>
+    <item>
+      <title>[图片新闻] 教育部高等教育司副司长徐福建一行来校调研高等教育综合改革试点工作</title>
+      <link>https://jwc.bjfu.edu.cn/tpxw/7412fc5a19644860adc5f30e6d6262ba.html</link>
+      <guid isPermaLink="true">https://jwc.bjfu.edu.cn/tpxw/7412fc5a19644860adc5f30e6d6262ba.html</guid>
+      <category>图片新闻</category>
+      <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
+      <description>栏目：图片新闻；发布日期：2026-12-21。点击查看教务处原文。</description>
+    </item>
     <item>
       <title>[考试信息] 《有机化学A-1》《有机化学实验A-1》《有机化学实验A》期末考试通知</title>
       <link>https://jwc.bjfu.edu.cn/ksxx/d00c198f57f6420d8fe79a9b8f42869c.html</link>
@@ -478,14 +486,6 @@
       <category>课程信息</category>
       <pubDate>Thu, 09 Apr 2026 16:00:00 GMT</pubDate>
       <description>栏目：课程信息；发布日期：2026-04-10。点击查看教务处原文。</description>
-    </item>
-    <item>
-      <title>[图片新闻] 我校召开本科教学督导重点专项工作研讨会</title>
-      <link>https://jwc.bjfu.edu.cn/tpxw/dfcff5d2943d4814bc15957a3ad3bad5.html</link>
-      <guid isPermaLink="true">https://jwc.bjfu.edu.cn/tpxw/dfcff5d2943d4814bc15957a3ad3bad5.html</guid>
-      <category>图片新闻</category>
-      <pubDate>Mon, 30 Mar 2026 16:00:00 GMT</pubDate>
-      <description>栏目：图片新闻；发布日期：2026-03-31。点击查看教务处原文。</description>
     </item>
   </channel>
 </rss>
