@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="贴日历是一款 Mac 菜单栏应用，从文字和截图中提取时间、地点与事项，确认后加入 Apple 日历或提醒事项。">
+<title>贴日历 · TimeDrop for Mac</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#076bda;--ink:#17181d;--gray:#62646a;--head:58px;--h:clamp(558px,70svh,688px);--top:max(calc(var(--head) + 12px),calc((100svh - var(--h) + var(--head)) / 2 - 14px))}
+body{margin:0;color:var(--ink);background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font:inherit;border:0;padding:0;color:inherit;background:none;cursor:pointer}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #ffad25;outline-offset:4px}
+svg.i{width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+header{height:var(--head);position:sticky;top:0;z-index:10;background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid #1c23471a}
+nav,.end{width:min(1040px,90%);height:100%;margin:auto;display:flex;align-items:center;gap:28px;font-size:13px}
+nav .brand{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:21px;font-weight:650;letter-spacing:-.035em}
+.brand svg{color:var(--blue)}
+.brand svg{width:31px;height:31px;filter:drop-shadow(0 2px 3px #30456933)}
+nav a:hover,#lang:hover,.end a:hover{color:var(--blue)}
+nav .cta{padding:7px 16px;background:var(--blue);color:white;border-radius:30px}
+nav .cta:hover{background:#0078ed;color:white}
+.intro{text-align:center;padding:clamp(48px,8svh,98px) 5vw clamp(38px,6.4svh,72px);transform-origin:bottom}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,6.25vw,95px);font-weight:700;line-height:1.15;letter-spacing:-.055em}
+.tone{color:#116adc;background:linear-gradient(110deg,#009bdf 2%,#006cf0 42%,#5557e9 93%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.intro p{font-size:clamp(17px,1.55vw,23px);color:var(--gray);line-height:1.5;letter-spacing:-.018em;margin-top:18px}
+#story{height:calc(var(--h) + 200svh);margin:auto}
+#mac{position:sticky;top:var(--top);width:min(81vw,1100px);height:var(--h);margin:auto;padding:12px;border-radius:32px 32px 6px 6px;background:#08090b;box-shadow:inset 0 0 0 1px #e6e7e8,inset 0 0 0 2px #595b60,inset 0 0 0 3px #1e202b,0 0 0 1px #30303c;--cx:72%;--margin:5.6%;--p:0;--z:1;transform:scale(var(--z))}
+#mac:before{content:"";position:absolute;top:100%;left:-8%;width:116%;height:18px;border-radius:2px 2px 32px 32px / 2px 2px 18px 18px;background:linear-gradient(180deg,#fff5,transparent 23%,#0001 67%,#0006),linear-gradient(90deg,#666,#efefef 1.5%,#a0a4ad 3%,#dbdde2 8%,#cacdd5 88%,#9b9ea6 96%,#eff0f8 98.8%,#767980);box-shadow:0 11px 10px -9px #1a203b70}
+#mac:after{content:"";position:absolute;width:17%;height:9px;left:41.5%;top:100%;border-radius:0 0 13px 13px;background:linear-gradient(90deg,#8a8e97,#dbdde3 5%,#d1d3db 94%,#81858e)}
+.screen{position:relative;height:100%;overflow:hidden;border-radius:20px 20px 0 0;color:white;isolation:isolate;background:#0b589d}
+.wall{position:absolute;inset:0;width:110%;height:110%;z-index:-1;transform:translate3d(calc(var(--p)*-9%),calc(var(--p)*-6%),0)}
+.bar{position:absolute;top:0;left:0;right:0;height:32px;display:flex;align-items:center;padding:0 20px;gap:16px;font-size:13px;font-weight:500;background:#13549363;user-select:none}
+.bar b{display:flex;gap:17px;margin-right:auto}.bar em{font-style:normal;font-weight:400;white-space:pre}
+.bar:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:15%;height:100%;border-radius:0 0 10px 10px;background:#08090b}
+.bar>span{position:absolute;left:var(--cx);transform:translateX(-50%);border-radius:7px;background:#eaf5ff47;padding:4px 8px;font-size:16px}
+.bar .status{display:flex;align-items:center;gap:12px}
+#side{position:absolute;left:var(--margin);top:50%;width:39%;transform:translateY(-50%);height:56%}
+#side article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;will-change:transform,opacity}
+#side article[inert]{opacity:0;pointer-events:none}
+.note{display:flex;align-items:center;gap:15px;padding:17px 20px;width:100%;border-radius:23px;background:linear-gradient(110deg,#fffdfafc,#f4faffd9);box-shadow:inset 0 0 0 1px white,0 18px 45px #081b472b,0 3px 6px #08215b0a;color:#17253b;font-size:16px;line-height:1.47;letter-spacing:-.01em;position:relative}
+.note:before{content:"";position:absolute;inset:100% 16px -10px;border-radius:0 0 18px 18px;background:#f0f7ff88;box-shadow:0 13px 26px #09253c26}
+.note strong{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:17px;margin:0 0 3px}
+.note small{color:#5e6271;font-weight:400;font-size:13px}
+.note svg{width:49px;flex:none}
+#side h2{font-size:clamp(30px,3.1vw,49px);font-weight:670;letter-spacing:-.045em;line-height:1.16}
+#side article>p{font-size:clamp(16px,1.4vw,20px);font-weight:500;line-height:1.55;color:#f3f8ff;margin:16px 0 0;width:95%;letter-spacing:-.018em}
+.options{margin-top:23px;display:flex;gap:8px;flex-wrap:wrap}
+.options button{border:1px solid #fff8;padding:8px 13px;border-radius:22px;font-size:14px;transition:background .16s}
+.options button[aria-pressed=true],.options button:hover{color:#003b7b;background:#fff}
+#steps{position:absolute;z-index:2;left:var(--margin);bottom:10%;display:flex;align-items:center;gap:2px}
+#steps button{padding:10px 4px}
+#steps button:after{content:"";display:block;background:#ffffff7a;width:8px;height:8px;border-radius:9px;transition:.3s}
+#steps button[aria-current=true]:after{width:28px;background:white}
+.pop{position:absolute;top:calc(52% + 1px);left:var(--cx);width:min(398px,45%);transform:translate(-50%,-50%) scale(1.0);font-size:14px;border-radius:26px;color:#15181e;padding:16px;background:linear-gradient(150deg,#fcfeffed,#ecf1fad9);box-shadow:0 15px 50px #05205252,0 2px 8px #20327b33,inset 0 1px 1px white,inset 0 0 0 1px #ffffff98;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+.pop .row,.apphead,.entry,.switch{display:flex;gap:9px;align-items:center}
+.apphead{font-size:18px;font-weight:650;padding:0 4px 11px}
+.apphead svg:first-child{color:var(--blue)}
+.apphead svg:last-child{margin-left:auto;color:#576373}
+.entry,.fields{padding:0 14px;background:#ffffffdf;border-radius:15px;box-shadow:0 1px 2px #1e37750b,inset 0 0 0 1px #ffffffad}
+.entry{flex-direction:column;align-items:stretch;gap:7px;padding:12px 14px;font-size:14px;line-height:1.45;color:#2e3a4b;position:relative}
+#input{height:2.9em;overflow:hidden}
+.entry .row{color:var(--blue);justify-content:flex-start;gap:13px}
+.switch{background:#14264a11;box-shadow:inset 0 1px 2px #2738610d;border-radius:12px;padding:3px;gap:1px;margin:12px 0}
+.switch button{flex:1;height:29px;border-radius:10px;font-size:14px;font-weight:550}
+.switch svg{width:16px;margin:-2px 6px 0 0}
+.switch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #17376e23}
+.fields .row{min-height:38px;line-height:1.25}
+.fields .row+.row{border-top:1px solid #20365812}
+.fields .row svg{color:#61728a}
+.fields .row span:last-child{margin-left:auto;color:#3d505e}
+.fields .row:first-child{min-height:44px}
+.fields .row:first-child span:first-child{font-size:18px;font-weight:650}
+.fields .row:first-child span:last-child,.fields .row:nth-child(2) span:last-child{color:var(--blue);font-size:13px}
+.fields .row b{font-weight:500;color:#2a3340}
+.fields .row span#place:empty{display:none}
+.fields .row span#place{margin-right:auto}
+#add{margin-top:12px;border-radius:22px;color:white;font-weight:600;background:linear-gradient(#1080fd,#006cfa);width:100%;font-size:15px;height:41px;box-shadow:inset 0 -1px 1px #004bc261,0 2px 4px #00358120;transition:background .25s,transform .2s}
+#add:hover{filter:brightness(1.08)}
+#add:active{transform:scale(.97)}
+#add.done{background:#147748}
+#mac[data-scene="1"] .entry{box-shadow:0 0 0 2px #0a84ff,0 0 0 6px #008cff1c}
+#mac[data-scene="1"] .entry:before{content:"";position:absolute;left:7px;right:7px;top:7%;height:2px;box-shadow:0 0 9px 3px #61cfff55;background:linear-gradient(90deg,transparent,#0d90ee 8%,#16cbd4 92%,transparent);animation:scan 2.2s ease-in-out infinite alternate}
+@keyframes scan{to{top:72%}}
+#mac[data-scene="2"] #alert{color:var(--blue);font-weight:600}
+#mac[data-scene="2"] #alarmline{margin-inline:-10px;padding-inline:10px;border-radius:10px;background:#1287ff12;border-color:transparent}
+#privacy{width:min(1040px,89%);margin:clamp(110px,16vh,210px) auto 110px;scroll-margin-top:100px}
+#privacy h2{font-size:clamp(40px,5vw,70px);letter-spacing:-.042em;text-align:center;line-height:1.17}
+.details{margin:65px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6%}
+.details svg.i{width:36px;height:36px;stroke-width:1.55;color:#0075e6}
+.details h3{font-size:23px;letter-spacing:-.023em;margin:16px 0 10px}
+.details p{font-size:17px;color:var(--gray);line-height:1.6}
+footer{background:#f6f6f8;color:var(--gray);font-size:13px}
+.end{padding:26px 0}
+.end a{margin-left:auto}
+[hidden]{display:none!important}
+@media(max-width:1160px){
+ #mac{width:89vw;--margin:4%}#mac:before{width:107%;left:-3.5%}
+ #side{width:42%}.note{font-size:15px;padding:15px}.note svg{width:40px}
+ .bar .status{gap:8px}.bar{padding-inline:14px;gap:14px}
+}
+@media(max-width:940px){
+ .bar .status svg:first-child,.bar em{display:none}.bar .status{gap:8px}.pop{width:47%;font-size:13px;padding:12px}.fields .row:first-child span:first-child{font-size:16px}
+ .note svg{display:none}.fields{padding:0 9px}.entry{padding:10px;font-size:13px}.fields .row{gap:5px}
+ #mac{--cx:73%;--margin:3.5%}.details{gap:4%}
+}
+.screen:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#00217894,transparent 68%);opacity:0;transition:opacity .28s}
+#mac:not([data-scene="0"]) .screen:after{opacity:1}
+#cat{background:#007aff12;padding:4px 9px;border-radius:16px}
+@media(max-height:830px) and (min-width:761px){.pop{transform:translate(-50%,-50%) scale(.93)}}
+@media(max-width:760px){
+ .screen:after{background:linear-gradient(#001d65a6,#00317b80 27%,transparent 50%)}
+ nav{white-space:nowrap}
+ :root{--head:52px;--h:634px;--top:max(48px,calc((100svh - var(--h) + 44px) / 2))}
+ nav{gap:16px}.brand{font-size:19px}nav .cta{padding:6px 13px}nav .extra{display:none}
+ h1{font-size:clamp(33px,8.6vw,54px);letter-spacing:-.05em}.intro{padding:45px 5vw 32px}.intro p{font-size:16px;margin:13px auto 0;max-width:380px}
+ #mac{--cx:50%;width:min(95%,500px);border:0;box-shadow:none;padding:0;background:none}
+ #mac:after,#mac:before,.bar{display:none}.screen{border-radius:28px}
+ #side{inset:11px 5% auto;width:90%;height:162px;transform:none}
+ #side article{align-items:center;text-align:center}
+ #side h2{font-size:27px;line-height:1.15}
+ #side article>p{margin:7px 0 0;font-size:14px;line-height:1.35;width:100%}
+ .options{gap:6px;margin-top:10px}.options button{padding:5px 10px;font-size:13px}
+ .note{text-align:left;padding:13px;font-size:14px;max-width:348px}
+ .note svg{display:block;width:36px}.note strong{font-size:15px}
+ .pop{top:auto;bottom:34px;width:min(93%,374px);transform:translateX(-50%);border-radius:21px}
+ .apphead{font-size:16px;padding-bottom:8px}.fields .row{min-height:34px}.fields .row:first-child{min-height:36px}.fields .row:first-child span:first-child{font-size:16px}
+ .entry{padding:9px 11px;gap:4px}.switch{margin:9px 0}.switch button{height:25px;font-size:13px}
+ #add{margin-top:9px;font-size:14px;height:37px}
+ #steps{bottom:3px;left:50%;transform:translateX(-50%)}
+ #privacy{margin:82px auto}.details{margin-top:42px;grid-template-columns:1fr;gap:36px}
+ .details h3{font-size:20px;margin:10px 0 5px}.details p{font-size:16px}
+ #privacy h2{font-size:clamp(28px,7.6vw,40px)}
+ .end{font-size:12px;gap:8px}
+}
+@media(max-width:420px){nav{gap:12px}.brand{font-size:18px}nav a[href="#privacy"]{display:none}nav .cta{padding:6px 10px}}
+@media(max-width:370px){.pop{font-size:12px}.fields .row svg{display:none}.note svg{display:none}.options button{font-size:12px}}
+@media(max-height:690px) and (max-width:760px){:root{--h:596px;--top:42px}.pop{transform:translateX(-50%) scale(.93);transform-origin:center bottom}#side{top:3px}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="glass" x2=".18" y2="1"><stop stop-color="#cdfbff"/><stop offset=".2" stop-color="#6cdcff"/><stop offset=".75" stop-color="#38baff"/><stop offset="1" stop-color="#3690ff"/></linearGradient>
+<linearGradient id="paper" x1=".2" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#f7f9ff" stop-opacity=".92"/><stop offset="1" stop-color="#c8efff" stop-opacity=".85"/></linearGradient>
+<linearGradient id="bluecheck" x1="0" y1=".95" x2="1" y2="0"><stop stop-color="#005cff"/><stop offset="1" stop-color="#08caff"/></linearGradient>
+<symbol id="app" viewBox="0 0 100 100">
+<rect x="1" y="1" width="98" height="98" rx="23" fill="url(#glass)" stroke="#b8edff"/>
+<path fill="#135bf5" opacity=".27" stroke="none" d="M2 40q48-18 96 0v36q0 22-22 22H24Q2 98 2 76Z"/>
+<rect x="14" y="16" width="61" height="61" rx="11" stroke="#effbff" fill="#f6fcff" fill-opacity=".45"/>
+<path d="M37 25h39q11 0 11 11v31L68 86H37Q26 86 26 75V36q0-11 11-11Z" fill="url(#paper)" stroke="white"/>
+<path d="M68 86V76q0-9 9-9h10Z" stroke="none" fill="url(#glass)"/>
+<path d="m42 59 10 10 18-18" stroke="#2c548d" stroke-opacity=".19" stroke-width="12"/>
+<path d="m42 53 10 10 18-18" stroke="url(#bluecheck)" stroke-width="9"/></symbol>
+<symbol id="mark" viewBox="0 0 19 19"><path stroke-width="1.6" d="M1.5 12.4V3.9Q1.5 1.5 3.8 1.5H12.2M6.7 4.5H15Q17.5 4.5 17.5 7V13.5L13.5 17.5H7Q4.5 17.5 4.5 15V6.7Q4.5 4.5 6.7 4.5ZM7.5 10.4l2 2 4-4.1"/><path d="M13 17.5V15Q13 13 15 13H17.5Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h.5m4.5 0h.5m4.5 0h.5m-10.5 3h.5m4.5 0h.5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 6-6"/></symbol>
+</defs></svg>
+<header><nav>
+<a href="#top" class="brand"><svg class="i"><use href="#app"/></svg><span data-en="TimeDrop">贴日历</span></a>
+<button class="extra" data-go="1" data-en="Features">功能</button>
+<a href="#privacy" data-en="Privacy">隐私</a><button id="lang" lang="en">EN</button>
+<button class="cta" data-go="3" data-en="Try demo">体验演示</button>
+</nav></header>
+<main>
+<div class="intro">
+<h1><span data-en="From message ">消息一贴，</span><span class="tone" data-en="to calendar.">日程就绪。</span></h1>
+<p data-en="Paste text or a screenshot. Review and add it to Calendar or Reminders on your Mac.">在 Mac 菜单栏粘贴文字或截图，一键添加到日历或提醒事项。</p>
+</div>
+<div id="story">
+<section id="mac" data-scene="0">
+<div class="screen">
+<svg class="wall" viewBox="0 0 1150 680" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2=".85" y2="1">
+<stop stop-color="#093888"/><stop offset=".36" stop-color="#0076df"/><stop offset=".6" stop-color="#20b9f4"/><stop offset=".84" stop-color="#dbfeff"/><stop offset="1" stop-color="#e6dbfa"/></linearGradient>
+<linearGradient id="iris" x1=".6" y1="1" x2=".3" y2="0">
+<stop stop-color="#01209a"/><stop offset=".34" stop-color="#1666ed"/><stop offset=".54" stop-color="#35beff"/><stop offset=".78" stop-color="#a5f4ff"/><stop offset="1" stop-color="#4fb1f3"/></linearGradient>
+<linearGradient id="rim" x1=".85" x2=".15" y2=".9">
+<stop stop-color="#fff"/><stop offset=".32" stop-color="#89e0ff"/><stop offset=".75" stop-color="#004cdd"/><stop offset="1" stop-color="#052ca6"/></linearGradient>
+<linearGradient id="deep" x1="0" x2="1" y2=".22">
+<stop stop-color="#00177d"/><stop offset=".38" stop-color="#2b47d6"/><stop offset=".6" stop-color="#638bff"/><stop offset=".85" stop-color="#dad4fd"/><stop offset="1" stop-color="#efebff"/></linearGradient>
+<linearGradient id="light" x1=".2" x2=".7" y2="1">
+<stop stop-color="#3285ea"/><stop offset=".44" stop-color="#0c40c9"/><stop offset=".65" stop-color="#658af6"/><stop offset=".85" stop-color="#b8ccff"/><stop offset="1" stop-color="#fff7eb"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1150v680H0z"/>
+<path fill="url(#iris)" d="M-90 30C210 655 755 350 1094 -80H1150V680H-90Z"/>
+<path fill="url(#rim)" d="M-50 172C325 782 822 230 1040 -90C725 576 82 905 -50 585Z"/>
+<path fill="url(#deep)" d="M-50 275C302 920 871 290 928 150C790 613 587 710 362 720H-50Z"/>
+<path fill="url(#light)" d="M-30 406C229 992 969 522 1147 -84H1200V720H-30Z"/>
+<path fill="url(#deep)" d="M180 720C660 747 1000 450 1180 170V720Z"/>
+</svg>
+<div class="bar" aria-hidden="true"><b><strong data-en="Finder">访达</strong><em data-en="File    Edit    View    Go    Window    Help">文件    编辑    显示    前往    窗口    帮助</em></b>
+<span><svg class="i"><use href="#mark"/></svg></span>
+<div class="status">
+<svg class="i" style="width:26px" viewBox="0 0 30 18"><rect x="1" y="3" width="23" height="12" rx="3" stroke-width="1.3"/><rect x="3" y="5" width="18" height="8" rx="1.5" fill="currentColor" stroke="none"/><path d="M27 8v2"/></svg>
+<svg class="i" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5 12q7-6 14 0M9 16q3-3 6 0m-3 3h.1" stroke-width="3"/></svg>
+<svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6" stroke-width="2.5"/></svg> 9:41</div></div>
+<div id="side">
+<article>
+<div class="note">
+<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="bubble" x2="0" y2="1"><stop stop-color="#65ec7d"/><stop offset="1" stop-color="#00b82e"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#bubble)"/><path fill="white" d="M24 9a17 14 0 1 1-4 27.5Q16 39 11 39l3-5A17 14 0 0 1 24 9"/></svg>
+<div><strong><span data-en="Photo club">摄影社</span><small data-en="now">现在</small></strong><span data-en="Photo walk tomorrow, 2–4 pm. Meet at the campus library.">明天下午两点到四点，摄影社外拍。我们在校内图书馆门口集合！</span></div></div>
+</article>
+<article inert><h2 data-en="A screenshot works, too.">截图也能贴。</h2><p data-en="Paste with ⌘V, drag in a screenshot or choose an image with ⌘O. Apple Vision reads the text on your Mac.">⌘V 粘贴、拖入截图，或按 ⌘O 选图。Apple Vision 在本机读出文字，填好时间和地点。</p></article>
+<article inert><h2 data-en="Make time for the trip.">把路上的时间算进去。</h2><p id="timing"></p>
+<div class="options"><button data-example="0" aria-pressed="true" data-en="On campus">校内</button><button data-example="1" aria-pressed="false" data-en="Off campus">校外</button></div>
+</article>
+<article inert><h2 data-en="Try it out.">试着贴一条。</h2><p data-en="Pick a sample and switch between an event and a reminder. This demo won’t edit your calendar.">选一条示例，切换日程或提醒事项，再点确认。演示不会写入你的日历。</p>
+<div class="options"><button data-example="0" aria-pressed="true" data-en="Photo walk">社团外拍</button><button data-example="1" aria-pressed="false" data-en="Concert">音乐会</button><button data-example="2" aria-pressed="false" data-en="Essay">交论文</button></div>
+</article>
+</div>
+<div class="pop">
+<div class="apphead"><svg class="i"><use href="#app"/></svg><span data-en="TimeDrop">贴日历</span>
+<svg class="i" viewBox="0 0 24 24"><path d="M9 5l1-3h4l1 3 2 1 3-.4 2 3.5-2 2V13l2 2-2 3.5-3-.5-2 1-1 3h-4l-1-3-2-1-3 .5L2 15l2-2v-2L2 9l2-3.5L7 6Z"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+<div class="entry"><div id="input"></div><div class="row">
+<svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg>
+<svg class="i" viewBox="0 0 24 24"><path d="M14 4h3q2 0 2 2v2M8 4H5Q3 4 3 6v11q0 2 2 2h2"/><rect x="8" y="2" width="6" height="4" rx="1.5"/><rect x="10" y="10" width="11" height="12" rx="2"/></svg>
+</div></div>
+<div class="switch"><button id="event" aria-pressed="true"><svg class="i"><use href="#cal"/></svg><span data-en="Event">日程</span></button><button id="remind" aria-pressed="false"><svg class="i"><use href="#tick"/></svg><span data-en="Reminder">提醒事项</span></button></div>
+<div class="fields">
+<div class="row"><span id="title"></span><span id="cat"></span></div>
+<div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M12 22S4 15 4 10a8 8 0 0 1 16 0c0 5-8 12-8 12Z"/><circle cx="12" cy="10" r="2.7"/></svg><span id="place"></span><span id="area"></span></div>
+<div class="row"><svg class="i"><use href="#clock"/></svg><b id="start"></b><span id="time"></span></div>
+<div class="row" id="endline"><svg class="i"><use href="#clock"/></svg><b data-en="Ends">结束</b><span id="end"></span></div>
+<div class="row"><svg class="i"><use href="#cal"/></svg><b id="calendar"></b><span data-en="Default">系统默认</span></div>
+<div class="row" id="alarmline"><svg class="i" viewBox="0 0 24 24"><path d="M3 18q3-4 3-8a6 6 0 0 1 12 0q0 4 3 8H3Zm9-15v1m-2 17q2 2 4 0"/></svg><b data-en="Alerts">提醒</b><span id="alert"></span></div>
+</div>
+<button id="add" aria-live="polite"></button>
+</div>
+<div id="steps"><button data-go="0"></button><button data-go="1"></button><button data-go="2"></button><button data-go="3"></button></div>
+</div>
+</section>
+</div>
+<section id="privacy">
+<h2><span data-en="Your plans. ">你的日程，</span><span class="tone" data-en="Your call.">由你确认。</span></h2>
+<div class="details">
+<div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22M9 9l-2 2 2 2m6-4 2 2-2 2"/></svg><h3 data-en="Local by default">默认本机处理</h3><p data-en="Text and image recognition work offline. No API key or model download required.">文字解析和截图识别都能离线完成。无需 API 密钥，也不用另装模型。</p></div>
+<div><svg class="i" viewBox="0 0 24 24"><path d="M3 6h4m5 0h9M3 18h9m5 0h4"/><circle cx="9.5" cy="6" r="2.5"/><circle cx="14.5" cy="18" r="2.5"/></svg><h3 data-en="Optional DeepSeek">按需开启 DeepSeek</h3><p data-en="With DeepSeek on, only the text and time context are sent for refinement. Images stay on your Mac. Your edits are preserved.">先显示本机识别结果。开启后，文字和时间信息会发给 DeepSeek，原图留在本机。你改过的内容会保留。</p></div>
+<div><svg class="i"><use href="#tick"/></svg><h3 data-en="Review before saving">确认后才写入</h3><p data-en="Edit the title, place, time and alerts. Only your confirmation adds it to Apple Calendar or Reminders.">名称、地点、时间和多次提醒都能修改。点击确认后，才会写入 Apple 日历或提醒事项。</p></div>
+</div>
+</section>
+</main>
+<footer><div class="end"><span data-en="TimeDrop for Mac">贴日历 · TimeDrop for Mac</span><a href="https://github.com/Doinglove">GitHub ↗</a><a href="#top" style="margin-left:8px" data-en="Back to top ↑">回到顶部 ↑</a></div></footer>
+<script>
+const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q)
+const mac=$('mac'),story=$('story'),scenes=all('#side article'),dots=all('#steps button')
+const reduce=matchMedia('(prefers-reduced-motion:reduce)'), mobile=matchMedia('(max-width:760px)')
+let en=false,scene=-1,sample=0,reminder=false,added=false,topY=0,dist=1,frame=0
+const t=(a,b)=>en?b:a, put=(id,value)=>$(id).textContent=value
+const examples=[
+ [['明天下午两点到四点，摄影社外拍。我们在校内图书馆门口集合！','摄影社外拍','社交','图书馆门口','校内','14:00','16:00','提前 40 分钟 · 准点'],
+  ['Photo walk tomorrow, 2–4 pm. Meet at the campus library.','Photo walk','Social','Library','On campus','14:00','16:00','40 min before · on time']],
+ [['明晚 19:30–21:30，城市音乐厅，春季音乐会。','春季音乐会','社交','城市音乐厅','校外','19:30','21:30','提前 2 小时 · 准点'],
+  ['Spring concert, 7:30–9:30 pm tomorrow at City Concert Hall.','Spring concert','Social','City Concert Hall','Off campus','19:30','21:30','2 hr before · on time']],
+ [['明天 17:00 前要交课程论文，记得提前 15 分钟提醒我。','提交课程论文','学习','地点','其他','17:00','18:00','提前 15 分钟 · 准点'],
+  ['Submit my essay by 5 pm tomorrow. Remind me 15 minutes early.','Submit essay','Study','Location','Other','17:00','18:00','15 min before · on time']]
+]
+function display(){
+ const [text,title,category,place,area,start,end,alert]=examples[sample][+en]
+ put('input',text);put('title',title);put('cat',category);put('place',place);put('area',area+' ⌄')
+ put('start',reminder?t('到期','Due'):t('开始','Starts'))
+ put('time',t('明天　','Tomorrow   ')+start);put('end',t('明天　','Tomorrow   ')+end)
+ $('endline').hidden=reminder
+ put('calendar',reminder?t('列表','List'):t('日历','Calendar'));put('alert',alert)
+ put('add',added?t('✓  演示完成','✓  Demo complete'):reminder?t('添加进提醒事项','Add to Reminders'):t('添加进日程','Add to Calendar'))
+ $('add').classList.toggle('done',added)
+ put('timing',sample===1?t('校外提前 2 小时，到点再提醒一次。提前多久、提醒几次，都可以改。','Off campus, get an alert two hours before and another at the start. Adjust either one.'):t('校内提前 40 分钟，到点再提醒一次。试试把活动换到校外。','On campus, get an alert 40 minutes before and another at the start. Try off campus.'))
+ $('event').setAttribute('aria-pressed',!reminder);$('remind').setAttribute('aria-pressed',reminder)
+ all('[data-example]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.example===sample))
+}
+function choose(n){
+ sample=n;reminder=n===2;added=false;display()
+ if(!reduce.matches)$('input').animate([{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:380})
+}
+function translate(){
+ document.documentElement.lang=t('zh-Hans','en')
+ document.title=t('贴日历 · TimeDrop for Mac','TimeDrop for Mac')
+ all('[data-en]').forEach(n=>{n.dataset.zh??=n.textContent;n.textContent=t(n.dataset.zh,n.dataset.en)})
+ put('lang',t('EN','中文'));$('lang').lang=t('en','zh-Hans')
+ dots.forEach((b,i)=>b.setAttribute('aria-label',t(['粘贴通知','截图识别','提前提醒','体验演示'],['Paste','Image recognition','Alerts','Demo'])[i]))
+ display();measure()
+}
+function measure(){
+ topY=story.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(mac).top)
+ dist=story.offsetHeight-mac.offsetHeight;paint()
+}
+function go(n){
+ scrollTo({top:topY+dist*n/3,behavior:reduce.matches?'instant':'smooth'})
+}
+function paint(){
+ frame=0
+ const p=Math.max(0,Math.min(3,(scrollY-topY)*3/dist)),index=Math.round(p)
+ if(scene!==index){
+  scene=index;mac.dataset.scene=index
+  scenes.forEach((s,i)=>{s.inert=i!==index;dots[i].setAttribute('aria-current',i===index)})
+  if(index!==3)choose(0)
+ }
+ if(reduce.matches)return
+ mac.style.setProperty('--p',p/3)
+ mac.style.setProperty('--z',mobile.matches?1:1+.04*Math.min(1,p))
+ scenes.forEach((s,i)=>{
+  const d=Math.sign(i-p)*Math.max(0,Math.min(1,(Math.abs(i-p)-.28)*4))
+  s.style.opacity=1-Math.abs(d)
+  s.style.transform=(i===0?'translate('+(-d*32)+'%,0)':'translateY('+d*30+'%)')+' scale('+(1-(i===0?.28:.09)*Math.abs(d))+')'
+ })
+}
+all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))
+all('[data-example]').forEach(b=>b.onclick=()=>choose(+b.dataset.example))
+$('lang').onclick=()=>{en=!en;translate()}
+$('event').onclick=()=>{reminder=false;added=false;display()}
+$('remind').onclick=()=>{reminder=true;added=false;display()}
+$('add').onclick=()=>{if(scene!==3){go(3);return}added=!added;display()}
+addEventListener('resize',measure)
+addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(paint)},{passive:true})
+reduce.onchange=()=>{[mac,...scenes].forEach(n=>n.removeAttribute('style'));measure()}
+translate()
+</script></body></html>
